@@ -39,5 +39,16 @@ def inicio():
         }
     )
 
+@app.get("/libros")
+def obtener_libros():
+    return jsonify(list(libros.values()))
+
+@app.get("/libros/<int:id>")
+def obtener_libro(id):
+    libro = libros.get(id)
+    if libro:
+        return jsonify(libro)
+    return jsonify({"error": "Libro no encontrado"}),404
+
 if __name__ == "__main__":
     app.run(debug=True)

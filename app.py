@@ -73,10 +73,30 @@ def agregar_libro():
         "id": nuevo_id,
         "titulo": datos["titulo"],
         "autor": datos["autor"],
-        "disponibble": datos["disponible"]
+        "disponible": datos["disponible"]
     }
     
     return jsonify(libros[nuevo_id]),201
+
+@app.put("/libros/<int:id>")
+def actualizar_disponibilidad(id):
+    libro = libros.get(id)
+    
+    if not libro:
+        return jsonify({"error": "Debe enviar informacion en formato JSON"}),400
+    
+    datos = request.get_json()
+    
+    if not datos or "disponible" not in datos:
+        return jsonify({"error": "El debe enviar el campo 'disponible'"}),404
+    
+    if type(datos["disponible"]) != bool:
+        return jsonify({"error": "El campo 'disponible' debe ser verdadero o falso"}), 400
+    
+    libro["disponible"] = datos["disponible"]
+    
+    return jsonify(libro)
+    
 
 if __name__ == "__main__":
     app.run(debug=True)
